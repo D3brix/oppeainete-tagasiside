@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ülevaade – Õppeainete tagasiside</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/overview.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">Õ</span> Õppeainete tagasiside</a>
+      <nav class="nav" aria-label="Peamenüü">
+        <a href="/">Anna tagasisidet</a>
+        <a href="/ulevaade" aria-current="page">Ülevaade</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Tagasiside ülevaade</h1>
+    <p class="lead">Õpilaste hinnangud õppeainetele. Vali õppeaine tabelist, et näha selle tagasisidet.</p>
+
+    <div id="load-error" class="alert alert-error" role="alert" hidden></div>
+
+    <div class="stats-cards" aria-live="polite">
+      <div class="stat"><div class="label">Vastuseid kokku</div><div class="value" id="total-count">–</div></div>
+      <div class="stat"><div class="label">Üldine keskmine</div><div class="value" id="total-average">–</div></div>
+      <div class="stat"><div class="label">Hinnatud õppeaineid</div><div class="value" id="rated-subjects">–</div></div>
+    </div>
+
+    <section class="section" aria-labelledby="stats-title">
+      <div class="section-head"><h2 id="stats-title">Õppeainete võrdlus</h2></div>
+      <div class="table-wrap">
+        <table id="stats-table">
+          <thead>
+            <tr><th scope="col">Õppeaine</th><th scope="col" class="num">Vastuseid</th><th scope="col" class="num">Keskmine</th><th scope="col" class="bar-col" style="width:35%">Võrdlus (1–5)</th></tr>
+          </thead>
+          <tbody id="stats-body"><tr><td colspan="4" class="empty">Laen…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="feedback-title">
+      <div class="section-head">
+        <h2 id="feedback-title">Kogu tagasiside</h2>
+        <div class="filter">
+          <label for="subject-filter">Õppeaine</label>
+          <select id="subject-filter"><option value="">Kõik õppeained</option></select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="responsive">
+          <thead>
+            <tr><th scope="col">Kuupäev</th><th scope="col">Õppeaine</th><th scope="col">Õpilane</th><th scope="col">Klass</th><th scope="col" class="num">Hinne</th><th scope="col">Kommentaar</th></tr>
+          </thead>
+          <tbody id="feedback-body"><tr><td colspan="6" class="empty">Laen…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">Õppeainete tagasiside · Mikroprojekt 1</footer>
+</body>
+</html>
