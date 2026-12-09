@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anna tagasisidet – Õppeainete tagasiside</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/form.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">Õ</span> Õppeainete tagasiside</a>
+      <nav class="nav" aria-label="Peamenüü">
+        <a href="/" aria-current="page">Anna tagasisidet</a>
+        <a href="/ulevaade">Ülevaade</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="narrow">
+    <section id="form-view">
+      <h1>Anna õppeainele tagasisidet</h1>
+      <p class="lead">Sinu hinnang aitab koolil õppetööd paremaks teha. Tärniga (*) väljad on kohustuslikud.</p>
+
+      <div id="error-summary" class="alert alert-error" role="alert" tabindex="-1" hidden>
+        <h2>Palun paranda järgmised vead</h2>
+        <ul></ul>
+      </div>
+      <div id="server-error" class="alert alert-error" role="alert" tabindex="-1" hidden></div>
+
+      <form id="feedback-form" class="card" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="studentName">Nimi *</label>
+            <input type="text" id="studentName" name="studentName" autocomplete="name" maxlength="100"
+                   aria-describedby="studentName-error" required>
+            <p class="error-text" id="studentName-error"></p>
+          </div>
+          <div class="field">
+            <label for="className">Klass *</label>
+            <input type="text" id="className" name="className" placeholder="nt 10A" maxlength="20"
+                   aria-describedby="className-error" required>
+            <p class="error-text" id="className-error"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="subjectId">Õppeaine *</label>
+          <select id="subjectId" name="subjectId" aria-describedby="subjectId-error" required>
+            <option value="">Laen õppeaineid…</option>
+          </select>
+          <p class="error-text" id="subjectId-error"></p>
+        </div>
+
+        <fieldset class="field" id="grade-field" aria-describedby="grade-error">
+          <legend>Hinne *</legend>
+          <div class="grade">
+            <label><input type="radio" name="grade" value="1"><span>1<small>Väga halb</small></span></label>
+            <label><input type="radio" name="grade" value="2"><span>2<small>Halb</small></span></label>
+            <label><input type="radio" name="grade" value="3"><span>3<small>Keskmine</small></span></label>
+            <label><input type="radio" name="grade" value="4"><span>4<small>Hea</small></span></label>
+            <label><input type="radio" name="grade" value="5"><span>5<small>Väga hea</small></span></label>
+          </div>
+          <p class="error-text" id="grade-error"></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="comment">Kommentaar <span class="optional">(vabatahtlik)</span></label>
+          <textarea id="comment" name="comment" aria-describedby="comment-hint comment-error comment-counter"></textarea>
+          <p class="hint" id="comment-hint">Mis meeldis? Mida võiks teisiti teha?</p>
+          <p class="counter" id="comment-counter" aria-live="polite">0 / 500</p>
+          <p class="error-text" id="comment-error"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="submit-btn">Saada tagasiside</button>
+      </form>
+    </section>
+
+    <section id="success-view" class="card success" hidden tabindex="-1" aria-labelledby="success-title">
+      <div class="success-icon" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h1 id="success-title">Aitäh! Tagasiside on salvestatud.</h1>
+      <p class="muted">Sinu vastus jõudis kooli. Siin on kokkuvõte:</p>
+      <dl id="success-summary"></dl>
+      <button type="button" class="btn btn-secondary" id="again-btn">Anna uus tagasiside</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">Õppeainete tagasiside · Mikroprojekt 1</footer>
+</body>
+</html>
